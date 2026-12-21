@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión, datos y soluciones digitales | Alex Roberto Acuña Cueva</title>
+    <style>
+        :root {
+            --bg: #0a0a0c;
+            --bg-card: #131316;
+            --bg-hover: #1c1c21;
+            --text: #f0f0f5;
+            --text-muted: #9ca3af;
+            --primary: #3b82f6;
+            --primary-hover: #2563eb;
+            --border: #27272a;
+            --radius: 8px;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        body {
+            font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        .container { max-width: 1000px; margin: 0 auto; padding: 0 24px; }
+
+        h1, h2, h3 { font-weight: 600; line-height: 1.2; }
+        h1 { font-size: 2.5rem; margin-bottom: 16px; }
+        h2 { font-size: 1.8rem; margin-bottom: 24px; color: var(--text); }
+        h3 { font-size: 1.2rem; margin-bottom: 8px; }
+        p { color: var(--text-muted); margin-bottom: 16px; }
+
+        .hero { padding: 80px 0 60px; border-bottom: 1px solid var(--border); }
+        .hero-top { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 20px; margin-bottom: 30px; }
+        .marca { font-size: 0.85rem; font-weight: 600; letter-spacing: 1px; color: var(--primary); text-transform: uppercase; }
+        .hero h1 span { color: var(--primary); }
+        .hero-bio { max-width: 700px; font-size: 1.05rem; color: var(--text-muted); margin-bottom: 30px; }
+        
+        .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 30px; }
+        .btn {
+            display: inline-flex; align-items: center; padding: 10px 20px;
+            border-radius: var(--radius); font-weight: 500; text-decoration: none;
+            transition: all 0.2s; font-size: 0.95rem; cursor: pointer; border: none;
+        }
+        .btn-primary { background: var(--primary); color: white; }
+        .btn-primary:hover { background: var(--primary-hover); }
+        .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text); }
+        .btn-outline:hover { border-color: var(--primary); color: var(--primary); }
+
+        .hero-meta { display: flex; gap: 20px; flex-wrap: wrap; font-size: 0.9rem; color: var(--text-muted); }
+        .hero-meta span { display: flex; align-items: center; gap: 6px; }
+
+        .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 20px; padding: 40px 0; border-bottom: 1px solid var(--border); }
+        .stat-item h4 { font-size: 2rem; color: var(--text); margin-bottom: 4px; }
+        .stat-item p { font-size: 0.9rem; color: var(--text-muted); margin: 0; }
+
+        .section { padding: 60px 0; border-bottom: 1px solid var(--border); }
+        .section-header { margin-bottom: 40px; }
+        .section-label { font-size: 0.85rem; font-weight: 600; color: var(--primary); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; display: block; }
+
+        .perfil-grid { display: grid; grid-template-columns: 1fr; gap: 40px; }
+        .perfil-content h3 { color: var(--text); margin-top: 24px; margin-bottom: 12px; }
+        .lista-areas { list-style: none; margin-top: 16px; }
+        .lista-areas li { position: relative; padding-left: 20px; margin-bottom: 10px; color: var(--text-muted); }
+        .lista-areas li::before { content: '•'; color: var(--primary); position: absolute; left: 0; font-weight: bold; }
+        .enfoque-box { background: var(--bg-card); border: 1px solid var(--border); padding: 20px; border-radius: var(--radius); margin-top: 24px; }
+        .enfoque-box strong { color: var(--text); display: block; margin-bottom: 8px; }
+
+        .capacidades-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+        .capacidad-card {
+            background: var(--bg-card); border: 1px solid var(--border);
+            padding: 24px; border-radius: var(--radius);
+            transition: transform 0.2s, border-color 0.2s;
+        }
+        .capacidad-card:hover { transform: translateY(-2px); border-color: var(--primary); }
+        .capacidad-card h3 { color: var(--text); font-size: 1.1rem; }
+        .capacidad-card p { font-size: 0.95rem; margin: 0; }
+
+        .proyectos-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
+        .proyecto-card {
+            background: var(--bg-card); border: 1px solid var(--border);
+            border-radius: var(--radius); overflow: hidden;
+            display: flex; flex-direction: column;
+        }
+        .proyecto-header { padding: 20px 24px 0; }
+        .proyecto-tags { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+        .tag { font-size: 0.75rem; padding: 4px 10px; border-radius: 20px; background: var(--bg-hover); color: var(--text-muted); border: 1px solid var(--border); }
+        .tag.primary { background: rgba(59, 130, 246, 0.1); color: var(--primary); border-color: rgba(59, 130, 246, 0.3); }
+        .proyecto-body { padding: 0 24px 24px; flex-grow: 1; }
+        .proyecto-body h3 { font-size: 1.3rem; margin-bottom: 12px; }
+        .proyecto-body p { font-size: 0.95rem; margin-bottom: 16px; }
+        .tech-stack { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+        .tech-stack span { font-size: 0.8rem; color: var(--text-muted); background: var(--bg); padding: 4px 8px; border-radius: 4px; }
+        .proyecto-actions { display: flex; gap: 12px; padding: 16px 24px; border-top: 1px solid var(--border); background: var(--bg-hover); }
+        .proyecto-actions .btn { padding: 8px 16px; font-size: 0.85rem; flex: 1; justify-content: center; text-align: center; }
+
+        .footer-cta { padding: 60px 0; text-align: center; }
+        .footer-cta h2 { font-size: 1.5rem; margin-bottom: 16px; }
+        .footer-cta p { max-width: 600px; margin: 0 auto 24px; }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 2rem; }
+            .hero-top { flex-direction: column; }
+            .stats { grid-template-columns: repeat(2, 1fr); }
+        }
+    </style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="container">
+        <div class="hero-top">
+            <span class="marca">TECH DATA</span>
+        </div>
+        <h1>Transformo información en <span>soluciones claras</span></h1>
+        <p class="hero-bio">
+            Soy <strong>Alex Roberto Acuña Cueva</strong>. Egresado de Administración de Negocios y estudiante de Computación e Informática. Especialista en gestión administrativa y facturación, con más de 11 años de trayectoria laboral. Complemento mi experiencia con conocimientos en análisis de datos, desarrollo de sistemas y gestión de la información, orientados a la mejora de procesos empresariales mediante soluciones tecnológicas.
+        </p>
+        
+        <div class="hero-actions">
+            <a href="#proyectos" class="btn btn-primary">Explorar proyectos</a>
+            <a href="cv.pdf" download class="btn btn-outline">Consultar CV</a>
+        </div>
+
+        <div class="hero-meta">
+            <span>📍 Chorrillos, Lima, Perú</span>
+            <span>💼 Administración y tecnología</span>
+            <span>🔒 Descargas con autorización</span>
+        </div>
+    </div>
+</section>
+
+<!-- ESTADÍSTICAS -->
+<section class="container">
+    <div class="stats">
+        <div class="stat-item">
+            <h4>8+</h4>
+            <p>Proyectos publicados</p>
+        </div>
+        <div class="stat-item">
+            <h4>4</h4>
+            <p>Áreas de trabajo</p>
+        </div>
+        <div class="stat-item">
+            <h4>260+</h4>
+            <p>Visualizaciones de proyectos</p>
+        </div>
+        <div class="stat-item">
+            <h4>8+</h4>
+            <p>Años de trayectoria laboral</p>
+        </div>
+    </div>
+</section>
+
+<!-- PERFIL PROFESIONAL -->
+<section class="section">
+    <div class="container">
+        <div class="section-header">
+            <span class="section-label">Perfil profesional</span>
+            <h2>Tecnología con visión de negocio</h2>
+        </div>
+        <div class="perfil-grid">
+            <div class="perfil-content">
+                <p>Mi experiencia académica y profesional reúne organización empresarial, herramientas de análisis y desarrollo de soluciones digitales.</p>
+                
+                <h3>Propuesta de valor</h3>
+                <p>Desarrollo proyectos que priorizan claridad, utilidad y buena presentación. Mi formación en Administración de Negocios me permite entender procesos, usuarios y objetivos, mientras que la formación tecnológica me permite convertir esas necesidades en soluciones digitales.</p>
+                <p><strong>TECH DATA</strong> acompaña este enfoque como una marca profesional discreta orientada a datos, desarrollo, automatización y comunicación visual.</p>
+
+                <h3>Áreas principales</h3>
+                <ul class="lista-areas">
+                    <li>Desarrollo de sitios y sistemas web.</li>
+                    <li>Organización y gestión de información.</li>
+                    <li>Dashboards, reportes y visualización de datos.</li>
+                    <li>Automatización de procesos y flujos.</li>
+                    <li>Presentación profesional de proyectos digitales.</li>
+                </ul>
+
+                <div class="enfoque-box">
+                    <strong>Enfoque de trabajo</strong>
+                    <p style="margin:0; font-size: 0.95rem;">Claridad, utilidad, orden visual y solución funcional en cada entrega.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CAPACIDADES -->
+<section class="section" style="background: var(--bg-card);">
+    <div class="container">
+        <div class="section-header">
+            <span class="section-label">Soluciones</span>
+            <h2>Capacidades aplicadas</h2>
+            <p>Una propuesta profesional que combina gestión, análisis y tecnología.</p>
+        </div>
+        <div class="capacidades-grid">
+            <div class="capacidad-card">
+                <h3>Desarrollo web</h3>
+                <p>Sitios responsivos, sistemas con usuarios y soluciones conectadas a bases de datos.</p>
+            </div>
+            <div class="capacidad-card">
+                <h3>Gestión de información</h3>
+                <p>Modelado, organización, validación y consulta de información para procesos claros.</p>
+            </div>
+            <div class="capacidad-card">
+                <h3>Reportes y dashboards</h3>
+                <p>Indicadores, visualizaciones y reportes que facilitan el análisis y la toma de decisiones.</p>
+            </div>
+            <div class="capacidad-card">
+                <h3>Automatización</h3>
+                <p>Funciones que reducen tareas repetitivas y mejoran el seguimiento de procesos.</p>
+            </div>
+            <div class="capacidad-card">
+                <h3>Diseño y multimedia</h3>
+                <p>Identidad visual, piezas promocionales y presentaciones digitales coherentes.</p>
+            </div>
+            <div class="capacidad-card">
+                <h3>Documentación</h3>
+                <p>Organización de requisitos, procesos, pruebas y entregables profesionales.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- PROYECTOS -->
+<section class="section" id="proyectos">
+    <div class="container">
+        <div class="section-header" style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 20px;">
+            <div>
+                <span class="section-label">Selección profesional</span>
+                <h2>Proyectos destacados</h2>
+                <p style="max-width: 600px; margin: 0;">Consulta la ficha de cada proyecto. Las demostraciones y los archivos originales se ofrecen según sus permisos.</p>
+            </div>
+            <a href="#proyectos" class="btn btn-outline">Ver todos</a>
+        </div>
+
+        <div class="proyectos-grid">
+            <!-- Proyecto 1 -->
+            <article class="proyecto-card">
+                <div class="proyecto-header">
+                    <div class="proyecto-tags">
+                        <span class="tag primary">Desarrollo web</span>
+                        <span class="tag">Sistema dinámico con servidor</span>
+                    </div>
+                </div>
+                <div class="proyecto-body">
+                    <span style="font-size: 0.8rem; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Recursos del proyecto</span>
+                    <h3>REBOX</h3>
+                    <p>Comercio electrónico de regalos personalizados con experiencia web, móvil y prototipo UX/UI.</p>
+                    <div class="tech-stack">
+                        <span>PHP</span>
+                        <span>MySQL</span>
+                        <span>JavaScript</span>
+                        <span>Kodular</span>
+                    </div>
+                </div>
+                <div class="proyecto-actions">
+                    <a href="#" class="btn btn-outline">Ver proyecto</a>
+                    <a href="#" class="btn btn-primary">Solicitar</a>
+                </div>
+            </article>
+
+            <!-- Proyecto 2 -->
+            <article class="proyecto-card">
+                <div class="proyecto-header">
+                    <div class="proyecto-tags">
+                        <span class="tag primary">Sistemas</span>
+                        <span class="tag">Sistema dinámico con servidor</span>
+                    </div>
+                </div>
+                <div class="proyecto-body">
+                    <span style="font-size: 0.8rem; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Recursos del proyecto</span>
+                    <h3>Portal institucional AOE</h3>
+                    <p>Portal institucional con gestión de contenidos y servicios académicos.</p>
+                    <div class="tech-stack">
+                        <span>PHP</span>
+                        <span>MySQL</span>
+                        <span>CMS</span>
+                    </div>
+                </div>
+                <div class="proyecto-actions">
+                    <a href="#" class="btn btn-outline">Ver proyecto</a>
+                    <a href="#" class="btn btn-primary">Solicitar</a>
+                </div>
+            </article>
+
+            <!-- Proyecto 3 -->
+            <article class="proyecto-card">
+                <div class="proyecto-header">
+                    <div class="proyecto-tags">
+                        <span class="tag primary">Desarrollo web</span>
+                        <span class="tag">Sistema dinámico con servidor</span>
+                    </div>
+                </div>
+                <div class="proyecto-body">
+                    <span style="font-size: 0.8rem; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;">Recursos del proyecto</span>
+                    <h3>El Pan Divino</h3>
+                    <p>Tienda WordPress y experiencia móvil navideña desarrollada en React Native.</p>
+                    <div class="tech-stack">
+                        <span>WordPress</span>
+                        <span>WooCommerce</span>
+                        <span>Elementor</span>
+                        <span>React Native</span>
+                    </div>
+                </div>
+                <div class="proyecto-actions">
+                    <a href="#" class="btn btn-outline">Ver proyecto</a>
+                    <a href="#" class="btn btn-primary">Solicitar</a>
+                </div>
+            </article>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER CTA -->
+<section class="footer-cta" style="border-top: 1px solid var(--border);">
+    <div class="container">
+        <h2>Consulta los proyectos antes de solicitar una descarga</h2>
+        <p>Los recursos públicos se consultan sin registro. Los recursos restringidos requieren autorización.</p>
+        <a href="#proyectos" class="btn btn-primary">Ver proyectos</a>
+    </div>
+</section>
+
+<footer style="text-align: center; padding: 30px 0; color: var(--text-muted); font-size: 0.85rem; border-top: 1px solid var(--border);">
+    <div class="container">
+        <p>© 2026 Alex Roberto Acuña Cueva. Todos los derechos reservados.</p>
+    </div>
+</footer>
+
+</body>
+</html>
