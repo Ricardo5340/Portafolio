@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Capacidades | Ricardo Manuel Cenepo Aquije</title>
+<style>
+:root{--bg:#050508;--bg-card:#0f0f14;--bg-hover:#1a1a24;--text:#ffffff;--text-muted:#a0a0b0;--primary:#6366f1;--accent:#10b981;--border:#1e1e2e;--radius:14px;--gradient:linear-gradient(135deg,#6366f1 0%,#ec4899 100%);}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Inter','Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;}
+.container{max-width:1100px;margin:0 auto;padding:0 24px;}
+h1{font-size:3rem;margin-bottom:16px;}
+p{color:var(--text-muted);}
+.navbar{position:sticky;top:0;background:rgba(5,5,8,0.95);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:16px 24px;z-index:100;}
+.nav-content{max-width:1100px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;}
+.nav-brand{display:flex;align-items:center;gap:12px;}
+.nav-logo{width:45px;height:45px;border-radius:50%;background:var(--gradient);display:flex;align-items:center;justify-content:center;font-size:1.3rem;color:white;font-weight:700;}
+.nav-brand-text h4{color:var(--text);font-size:1rem;margin:0;}
+.nav-brand-text p{color:var(--text-muted);font-size:.75rem;margin:0;}
+.nav-links{display:flex;gap:8px;}
+.nav-links a{color:var(--text-muted);text-decoration:none;padding:10px 18px;border-radius:var(--radius);font-size:.9rem;transition:all .3s;}
+.nav-links a:hover,.nav-links a.active{color:var(--text);background:var(--primary);}
+.hero{padding:100px 0 60px;text-align:center;position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;top:-50%;left:50%;transform:translateX(-50%);width:900px;height:500px;background:radial-gradient(ellipse,rgba(99,102,241,0.2) 0%,transparent 70%);z-index:0;}
+.hero>*{position:relative;z-index:1;}
+.section-label{font-size:.85rem;font-weight:600;color:var(--primary);text-transform:uppercase;letter-spacing:2px;margin-bottom:12px;display:block;}
+.hero h1{background:var(--gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:20px;}
+.hero p{max-width:700px;margin:0 auto;font-size:1.15rem;line-height:1.7;}
+.section{padding:60px 0;}
+.capacidades-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:24px;}
+.capacidad-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:32px;transition:all .4s;position:relative;overflow:hidden;}
+.capacidad-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--gradient);transform:scaleX(0);transform-origin:left;transition:transform .4s;}
+.capacidad-card:hover{transform:translateY(-8px);border-color:var(--primary);box-shadow:0 20px 40px rgba(99,102,241,0.2);}
+.capacidad-card:hover::before{transform:scaleX(1);}
+.capacidad-icon{width:64px;height:64px;background:linear-gradient(135deg,rgba(99,102,241,0.15),rgba(236,72,153,0.15));border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:2rem;margin-bottom:20px;transition:transform .3s;}
+.capacidad-card:hover .capacidad-icon{transform:scale(1.1) rotate(5deg);}
+.capacidad-card h3{font-size:1.3rem;margin-bottom:12px;color:var(--text);}
+.capacidad-card>p{font-size:.95rem;line-height:1.7;margin-bottom:16px;}
+.detalles-list{list-style:none;margin-top:16px;padding-top:16px;border-top:1px solid var(--border);}
+.detalles-list li{color:var(--text-muted);font-size:.85rem;padding:6px 0 6px 22px;position:relative;}
+.detalles-list li::before{content:'✓';position:absolute;left:0;color:var(--accent);font-weight:700;}
+.tech-section{background:var(--bg-card);border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
+.tech-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px;margin-top:30px;}
+.tech-item{background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);padding:20px;transition:all .3s;}
+.tech-item:hover{border-color:var(--primary);transform:translateY(-3px);}
+.tech-item .tech-top{display:flex;justify-content:space-between;margin-bottom:10px;}
+.tech-item .tech-top strong{color:var(--text);font-size:1rem;}
+.tech-item .tech-top span{color:var(--primary);font-weight:700;font-size:.9rem;}
+.bar{background:var(--border);height:8px;border-radius:4px;overflow:hidden;}
+.bar-fill{height:100%;background:var(--gradient);border-radius:4px;transition:width 1s ease;}
+footer{text-align:center;padding:40px 0;color:var(--text-muted);font-size:.9rem;border-top:1px solid var(--border);}
+@media(max-width:768px){h1{font-size:2rem;}.nav-content{flex-direction:column;align-items:flex-start;}.nav-links{width:100%;overflow-x:auto;}}
+</style>
+</head>
+<body>
+<nav class="navbar">
+<div class="nav-content">
+<div class="nav-brand">
+<div class="nav-logo">RC</div>
+<div class="nav-brand-text">
+<h4>Ricardo Manuel Cenepo Aquije</h4>
+<p>Capacidades técnicas</p>
+</div>
+</div>
+<div class="nav-links">
+<a href="portafolio.html">🏠 Inicio</a>
+<a href="capacidades.html" class="active">💻 Capacidades</a>
+<a href="cv.html">📄 CV</a>
+<a href="contacto.html">✉️ Contacto</a>
+</div>
+</div>
+</nav>
+<section class="hero">
+<div class="container">
+<span class="section-label">Soluciones profesionales</span>
+<h1>Capacidades aplicadas</h1>
+<p>Una propuesta profesional que combina gestión, análisis y tecnología para entregar resultados de calidad en cada proyecto.</p>
+</div>
+</section>
+<section class="section">
+<div class="container">
+<div class="capacidades-grid">
+<div class="capacidad-card">
+<div class="capacidad-icon">🚀</div>
+<h3>Desarrollo PHP</h3>
+<p>Creación de sistemas dinámicos con servidor, lógica de negocio compleja y arquitecturas escalables.</p>
+<ul class="detalles-list">
+<li>Sistemas CRUD completos</li>
+<li>Autenticación de usuarios</li>
+<li>APIs REST</li>
+<li>Integración con MySQL</li>
+</ul>
+</div>
+<div class="capacidad-card">
+<div class="capacidad-icon">🗄️</div>
+<h3>Bases de Datos MySQL</h3>
+<p>Diseño de esquemas relacionales, consultas optimizadas y gestión eficiente de datos.</p>
+<ul class="detalles-list">
+<li>Modelado de datos</li>
+<li>Consultas complejas</li>
+<li>Procedimientos almacenados</li>
+<li>Optimización de rendimiento</li>
+</ul>
+</div>
+<div class="capacidad-card">
+<div class="capacidad-icon">📑</div>
+<h3>Maquetación HTML</h3>
+<p>Estructura semántica, diseño responsive y mejores prácticas de accesibilidad web.</p>
+<ul class="detalles-list">
+<li>HTML5 semántico</li>
+<li>Diseño responsive</li>
+<li>SEO técnico</li>
+<li>Accesibilidad WCAG</li>
+</ul>
+</div>
+<div class="capacidad-card">
+<div class="capacidad-icon">📊</div>
+<h3>Gestión de Información</h3>
+<p>Organización, validación y procesamiento de datos para procesos claros y eficientes.</p>
+<ul class="detalles-list">
+<li>Validación de datos</li>
+<li>Reportes automatizados</li>
+<li>Dashboards</li>
+<li>Análisis de datos</li>
+</ul>
+</div>
+<div class="capacidad-card">
+<div class="capacidad-icon">⚡</div>
+<h3>Automatización</h3>
+<p>Scripts y funciones que reducen tareas repetitivas y mejoran la productividad.</p>
+<ul class="detalles-list">
+<li>Scripts PHP</li>
+<li>Tareas programadas</li>
+<li>Procesos batch</li>
+<li>Integraciones</li>
+</ul>
+</div>
+<div class="capacidad-card">
+<div class="capacidad-icon">📝</div>
+<h3>Documentación Técnica</h3>
+<p>Requisitos, procesos, pruebas y entregables profesionales bien organizados.</p>
+<ul class="detalles-list">
+<li>Documentación de código</li>
+<li>Manuales de usuario</li>
+<li>Casos de prueba</li>
+<li>Diagramas de flujo</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+<section class="section tech-section">
+<div class="container">
+<span class="section-label">Stack tecnológico</span>
+<h2 style="font-size:2rem;margin-bottom:12px;">Nivel de dominio</h2>
+<p>Porcentaje de experiencia práctica en cada tecnología.</p>
+<div class="tech-grid">
+<div class="tech-item">
+<div class="tech-top"><strong>PHP</strong><span>90%</span></div>
+<div class="bar"><div class="bar-fill" style="width:90%"></div></div>
+</div>
+<div class="tech-item">
+<div class="tech-top"><strong>MySQL</strong><span>95%</span></div>
+<div class="bar"><div class="bar-fill" style="width:95%"></div></div>
+</div>
+<div class="tech-item">
+<div class="tech-top"><strong>HTML5</strong><span>95%</span></div>
+<div class="bar"><div class="bar-fill" style="width:95%"></div></div>
+</div>
+<div class="tech-item">
+<div class="tech-top"><strong>CSS3</strong><span>85%</span></div>
+<div class="bar"><div class="bar-fill" style="width:85%"></div></div>
+</div>
+<div class="tech-item">
+<div class="tech-top"><strong>JavaScript</strong><span>80%</span></div>
+<div class="bar"><div class="bar-fill" style="width:80%"></div></div>
+</div>
+<div class="tech-item">
+<div class="tech-top"><strong>WordPress</strong><span>70%</span></div>
+<div class="bar"><div class="bar-fill" style="width:70%"></div></div>
+</div>
+</div>
+</div>
+</section>
+<footer>
+<div class="container">
+<p>© 2026 Ricardo Manuel Cenepo Aquije. Todos los derechos reservados.</p>
+</div>
+</footer>
+</body>
+</html>
